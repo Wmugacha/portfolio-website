@@ -1,0 +1,22 @@
+{% macro figure(project) %}
+<figure class="figure">
+  <div class="figure__scroll" tabindex="0" role="group" aria-label="{{ project.title }} architecture diagram">
+    {{ project.diagram_svg }}
+  </div>
+  <p class="figure__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>
+  {% if project.diagram_caption %}
+  <figcaption>{{ project.diagram_caption|md }}</figcaption>
+  {% endif %}
+</figure>
+{% endmacro %}
+
+{% macro spec(groups) %}
+<dl class="spec">
+  {% for group in groups %}
+  <div class="spec__row">
+    <dt>{{ group.group }}</dt>
+    <dd>{{ group["items"]|join(", ") }}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% endmacro %}

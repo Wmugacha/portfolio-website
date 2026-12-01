@@ -1,0 +1,32 @@
+# Portfolio site: one small Nginx container serving pre-built static files.
+#
+#   docker compose up -d --build
+#
+# Visitors reach it through the Caddy container that already serves the two
+# APIs: Caddy proxies to http://portfolio-site:80 over portfolio-network
+# (deploy/Caddyfile.portfolio). The port below is bound to 127.0.0.1 only, for
+# checks from the server itself. The container uses a few MB of memory.
+
+name: portfolio-site
+
+services:
+  portfolio:
+    build: .
+    image: portfolio-site:latest
+    container_name: portfolio-site
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORTFOLIO_PORT:-8003}:80"
+    networks:
+      - portfolio-network
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  portfolio-network:
+    external: true

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_figure.html" import figure, spec %}
+{% block main %}
+    <section class="hero wrap ledger" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 id="hero-title">{{ profile.name }}</h1>
+        <p class="hero__statement">{{ profile.statement|md }}</p>
+        {% if profile.intro %}
+        <p class="hero__intro">{{ profile.intro|md }}</p>
+        {% endif %}
+      </div>
+      <ul class="hero__links">
+        {% for link in profile.links %}
+        <li><a href="{{ link.url }}" rel="me noopener">{{ link.label }}</a></li>
+        {% endfor %}
+        <li><a href="mailto:{{ profile.email }}">Email</a></li>
+        {% if profile.resume %}
+        <li><a href="{{ profile.resume }}">Résumé (PDF)</a></li>
+        {% endif %}
+      </ul>
+    </section>
+
+    <section class="section wrap ledger" id="projects" aria-labelledby="projects-title">
+      <h2 class="section__label" id="projects-title">Projects</h2>
+      <div class="section__body projects">
+        {% for project in projects %}
+        <article class="project{% if project.featured %} project--featured{% endif %}">
+          <h3 class="project__title"><a href="{{ project.url }}">{{ project.title }}</a></h3>
+          <p class="project__summary">{{ project.summary|md }}</p>
+          {% if project.highlights %}
+          <ul class="project__highlights">
+            {% for item in project.highlights %}
+            <li>{{ item|md }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if project.featured and project.diagram_svg %}
+          {{ figure(project) }}
+          {% endif %}
+          <p class="project__stack">{{ project.stack_summary|join(", ") }}</p>
+          <p class="project__links">
+            <span class="project__cta" aria-hidden="true">Read the case study</span>
+            {% for link in project.links %}
+            <a href="{{ link.url }}" rel="noopener">{{ link.label }}</a>
+            {% endfor %}
+          </p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section wrap ledger" id="skills" aria-labelledby="skills-title">
+      <h2 class="section__label" id="skills-title">Skills</h2>
+      <div class="section__body">
+        {{ spec(skills) }}
+      </div>
+    </section>
+
+    <section class="section wrap ledger" id="about" aria-labelledby="about-title">
+      <h2 class="section__label" id="about-title">About</h2>
+      <div class="section__body prose">
+        {% for paragraph in about %}
+        <p>{{ paragraph|md }}</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section wrap ledger" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__label" id="contact-title">Contact</h2>
+      <div class="section__body">
+        {% if contact.text %}
+        <p class="prose">{{ contact.text|md }}</p>
+        {% endif %}
+        <p class="contact__email"><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+        <ul class="link-row">
+          {% for link in profile.links %}
+          <li><a href="{{ link.url }}" rel="me noopener">{{ link.label }}</a></li>
+          {% endfor %}
+          {% if profile.resume %}
+          <li><a href="{{ profile.resume }}">Résumé (PDF)</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </section>
+{% endblock %}

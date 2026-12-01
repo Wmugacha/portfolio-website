@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "_figure.html" import figure, spec %}
+{% block main %}
+    <article>
+      <header class="page-head wrap ledger">
+        <p class="page-head__back"><a href="/#projects">All projects</a></p>
+        <div class="page-head__text">
+          <h1>{{ project.title }}</h1>
+          <p class="page-head__lede">{{ project.tagline|md }}</p>
+          {% if project.links %}
+          <p class="button-row">
+            {% for link in project.links %}
+            <a class="button{% if loop.first %} button--primary{% endif %}" href="{{ link.url }}" rel="noopener">{{ link.label }}</a>
+            {% endfor %}
+          </p>
+          {% endif %}
+        </div>
+      </header>
+
+      {% if project.problem %}
+      <section class="section wrap ledger" aria-labelledby="problem-title">
+        <h2 class="section__label" id="problem-title">The problem</h2>
+        <div class="section__body prose">
+          {% for paragraph in project.problem %}
+          <p>{{ paragraph|md }}</p>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if project.capabilities %}
+      <section class="section wrap ledger" aria-labelledby="capabilities-title">
+        <h2 class="section__label" id="capabilities-title">What it does</h2>
+        <div class="section__body">
+          <ul class="checklist prose">
+            {% for item in project.capabilities %}
+            <li>{{ item|md }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+      {% endif %}
+
+      {% if project.diagram_svg or project.flow %}
+      <section class="section wrap ledger" aria-labelledby="architecture-title">
+        <h2 class="section__label" id="architecture-title">Architecture</h2>
+        <div class="section__body">
+          {% if project.diagram_svg %}
+          {{ figure(project) }}
+          {% endif %}
+          {% if project.flow %}
+          <h3 class="subhead">{{ project.flow.title }}</h3>
+          <ol class="flow prose">
+            {% for step in project.flow.steps %}
+            <li>{{ step|md }}</li>
+            {% endfor %}
+          </ol>
+          {% endif %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if project.decisions %}
+      <section class="section wrap ledger" aria-labelledby="decisions-title">
+        <h2 class="section__label" id="decisions-title">Decisions and trade-offs</h2>
+        <div class="section__body decisions">
+          {% for item in project.decisions %}
+          <div class="decision prose">
+            <h3>{{ item.title|md }}</h3>
+            <p>{{ item.decision|md }}</p>
+            {% if item.tradeoff %}
+            <p class="decision__tradeoff"><strong>Trade-off.</strong> {{ item.tradeoff|md }}</p>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if project.limitations %}
+      <section class="section wrap ledger" aria-labelledby="limitations-title">
+        <h2 class="section__label" id="limitations-title">Known limitations</h2>
+        <div class="section__body">
+          <ul class="checklist prose">
+            {% for item in project.limitations %}
+            <li>{{ item|md }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+      {% endif %}
+
+      {% if project.stack %}
+      <section class="section wrap ledger" aria-labelledby="stack-title">
+        <h2 class="section__label" id="stack-title">Tech stack</h2>
+        <div class="section__body">
+          {{ spec(project.stack) }}
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="section wrap ledger" aria-labelledby="links-title">
+        <h2 class="section__label" id="links-title">{{ "Links" if project.links else "More" }}</h2>
+        <div class="section__body">
+          {% if project.links %}
+          <ul class="link-list">
+            {% for link in project.links %}
+            <li><a href="{{ link.url }}" rel="noopener">{{ link.label }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if next_project %}
+          <p class="next"><span>Next project</span> <a href="{{ next_project.url }}">{{ next_project.title }}</a></p>
+          {% endif %}
+        </div>
+      </section>
+    </article>
+{% endblock %}

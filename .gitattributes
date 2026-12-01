@@ -1,0 +1,6 @@
+# Keep Unix line endings so files edited on Windows behave the same on the server
+* text=auto eol=lf
+*.woff2 binary
+*.ttf binary
+*.png binary
+*.pdf binary

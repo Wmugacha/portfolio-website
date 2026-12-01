@@ -1,0 +1,16 @@
+# Add these two blocks to the Caddyfile that already serves the two APIs
+# (backend/infra/caddy/Caddyfile in the Agritech-SAAS-Backend repo), and add
+# PORTFOLIO_DOMAIN=wilfredmugacha.com to the .env file next to it.
+#
+# Caddy reaches the site container by name over portfolio-network, so the
+# container needs no public port. Caddy gets and renews the certificate itself.
+
+{$PORTFOLIO_DOMAIN} {
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy portfolio-site:80
+}
+
+www.{$PORTFOLIO_DOMAIN} {
+	redir https://{$PORTFOLIO_DOMAIN}{uri} permanent
+}

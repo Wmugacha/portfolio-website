@@ -1,0 +1,679 @@
+{
+  "site": {
+    "url": "https://wilfredmugacha.com",
+    "language": "en",
+    "description": "Backend software engineer in Kenya building well-tested Python and Django APIs: multi-tenant data models, background job pipelines and payment integrations.",
+    "x_handle": "@W_mugacha"
+  },
+  "profile": {
+    "name": "Wilfred Mugwe Mugacha",
+    "short_name": "Wilfred Mugacha",
+    "role": "Backend Software Engineer",
+    "statement": "Backend engineer building APIs that stay correct under concurrency, retries and failure.",
+    "intro": "I build backend services in Python and Django: REST APIs, multi-tenant data models, background job pipelines and payment integrations, tested in CI and deployed with Docker. Based in Kenya (UTC+3) and open to remote backend engineering roles.",
+    "country_code": "KE",
+    "email": "wilfredmugacha@gmail.com",
+    "resume": "/resume.pdf",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Wmugacha"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/wilfredmugacha"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/W_mugacha"
+      }
+    ]
+  },
+"about": [
+  "I am a backend software engineer based in Kenya and a graduate of the ALX ProDev Backend Engineering programme. I work mostly in Python and Django, and I care most about the parts users never see: how the data is modelled, who is allowed to read what, what happens when a payment webhook arrives twice, and what a job does when it fails.",
+  "My background is in agricultural science. For my master's in Resource Utilization and Plant Protection at China Agricultural University, I build machine-learning models that predict soil nitrogen from mid-infrared spectra, to guide fertiliser application. The soil-analysis pipeline in my AgriTech project grew out of that research, and it is why I could model farms, seasons and soil data properly before writing an endpoint. I work the same way in any field. I learn how the work is actually done, then design the data and the API around it.",
+  "I am looking for a remote backend engineering role where I can own services end to end, from the schema to production."
+],
+  "contact": {
+    "text": "Email is the fastest way to reach me, whether it is about a role, a project, or a question about anything on this site."
+  },
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "SQL",
+        "Bash",
+        "C"
+      ]
+    },
+    {
+      "group": "Frameworks",
+      "items": [
+        "Django",
+        "Django REST Framework",
+        "FastAPI",
+        "Flask"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "PostgreSQL",
+        "Redis",
+        "MongoDB"
+      ]
+    },
+    {
+      "group": "Async and messaging",
+      "items": [
+        "Celery",
+        "RabbitMQ"
+      ]
+    },
+    {
+      "group": "Infrastructure",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "GCP Compute Engine",
+        "AWS EC2",
+        "Gunicorn",
+        "Caddy",
+        "Nginx",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "group": "Integrations and APIs",
+      "items": [
+        "Stripe",
+        "JWT auth",
+        "OpenAPI/Swagger"
+      ]
+    },
+    {
+      "group": "Testing and operations",
+      "items": [
+        "pytest",
+        "coverage",
+        "ruff",
+        "Sentry",
+        "Structured logging"
+      ]
+    },
+    {
+      "group": "Data science",
+      "items": [
+        "NumPy",
+        "Pandas",
+        "SciPy",
+        "scikit-learn (PLSR, spectral preprocessing)"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "agritech-saas-backend",
+      "title": "AgriTech SaaS Backend",
+      "featured": true,
+      "tagline": "A multi-tenant SaaS API for farm records and machine-learning soil analysis from infrared spectra.",
+      "summary": "A multi-tenant backend for agricultural cooperatives, agribusinesses and agronomists. It manages farms, fields, crop seasons and activity logs, and predicts Soil Organic Matter from infrared spectra through an asynchronous ML pipeline.",
+      "highlights": [
+        "Tenant isolation enforced at the API layer, inside a suite of 115 tests at 91% coverage",
+        "Spectra from any instrument resampled to the model's 2,380 features, with inference on Celery workers",
+        "Stripe billing with verified, idempotent webhooks and a quota check that holds under concurrency"
+      ],
+      "stack_summary": [
+        "Django 4.2",
+        "DRF",
+        "Celery",
+        "Redis 7",
+        "PostgreSQL",
+        "scikit-learn",
+        "Stripe",
+        "Docker Compose",
+        "Caddy",
+        "GCP"
+      ],
+      "links": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/Wmugacha/Agritech-SAAS-Backend"
+        },
+        {
+          "label": "Live API docs",
+          "url": "https://agritech.wilfredmugacha.com/api/docs/"
+        }
+      ],
+      "problem": [
+        "Agricultural cooperatives, agribusinesses and agronomists need one place to record their farms and fields, track crop seasons, log what was done to each crop, and keep soil test results. Each organisation's data has to stay invisible to every other organisation on the same service.",
+        "Soil analysis adds a second problem. Infrared spectrometers do not agree on resolution: one instrument exports 1,500 points per scan and another more than 80,000, while the prediction model accepts exactly 2,380 features. A single upload can also hold hundreds of samples, which is not work to do inside a web request.",
+        "This backend handles both. It keeps tenant-isolated farm records behind role-based access, and it runs an asynchronous pipeline that turns raw DRIFTS/FTIR spectra into Soil Organic Matter predictions, with subscription plans that meter how much each organisation can use."
+      ],
+      "capabilities": [
+        "Farm, field and crop season records, with activity logs for fertiliser applications, soil tests, weeding and harvest costs.",
+        "Four roles: `OWNER`, `ORG_ADMIN`, `AGRONOMIST` and `VIEWER`. Reads need any role, creates and updates need an agronomist or above, deletes need an admin, and viewers see only the farms they own.",
+        "Self-service onboarding: creating an organisation makes the creator `OWNER` and attaches a `FREE` subscription.",
+        "Soil spectra uploaded as a JSON array or a CSV file with one row per sample. A batch is one job, predicted in a single vectorised model call, with one Soil Organic Matter value stored per row.",
+        "Every job records the model version that produced it.",
+        "Stripe subscriptions with monthly quotas: 10 predictions on `FREE` and 1,000 on `PRO`. Failed jobs are not counted.",
+        "A dashboard endpoint with total and this-month job counts, average Soil Organic Matter and job counts by status.",
+        "A `/healthz` endpoint that checks PostgreSQL and Redis and returns 503 if either is down, structured JSON logs, and Sentry for errors in the web process and the worker.",
+        "A seeding command built on `bulk_create` that generates users, organisations, farms, fields, seasons, samples and jobs for load testing.",
+        "115 pytest tests at 91% coverage. GitHub Actions runs them against real PostgreSQL 16 and Redis 7, together with ruff and a missing-migrations check."
+      ],
+      "diagram": {
+        "caption": "The prediction path is drawn in green. Caddy terminates HTTPS, the web process queues a job id on Redis, and a Celery worker reads the spectra from PostgreSQL and writes the prediction back. Dashed boxes are managed services outside the server.",
+        "nodes": [
+          {
+            "id": "client",
+            "label": "Client",
+            "sub": "API consumer",
+            "col": 1,
+            "row": 0,
+            "kind": "actor"
+          },
+          {
+            "id": "caddy",
+            "label": "Caddy",
+            "sub": "TLS, Let's Encrypt",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "stripe",
+            "label": "Stripe",
+            "sub": "Billing",
+            "col": 0,
+            "row": 2,
+            "kind": "external"
+          },
+          {
+            "id": "web",
+            "label": "Web",
+            "sub": "Gunicorn, Django, DRF",
+            "col": 1,
+            "row": 2
+          },
+          {
+            "id": "redis",
+            "label": "Redis 7",
+            "sub": "Celery broker",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "worker",
+            "label": "Celery worker",
+            "sub": "PLSR inference",
+            "col": 3,
+            "row": 2
+          },
+          {
+            "id": "db",
+            "label": "PostgreSQL",
+            "sub": "Managed on Supabase",
+            "col": 1,
+            "row": 3,
+            "kind": "external"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Docker Compose on a GCP VPS",
+            "nodes": [
+              "caddy",
+              "web",
+              "redis",
+              "worker"
+            ],
+            "label_at": "top-right"
+          }
+        ],
+        "edges": [
+          {
+            "from": "client",
+            "to": "caddy",
+            "label": "HTTPS + JWT",
+            "accent": true
+          },
+          {
+            "from": "caddy",
+            "to": "web",
+            "label": "proxy",
+            "accent": true
+          },
+          {
+            "from": "web",
+            "to": "stripe",
+            "label": [
+              "Checkout",
+              "webhooks"
+            ],
+            "both": true
+          },
+          {
+            "from": "web",
+            "to": "redis",
+            "label": "job id",
+            "accent": true
+          },
+          {
+            "from": "redis",
+            "to": "worker",
+            "label": "task",
+            "accent": true
+          },
+          {
+            "from": "web",
+            "to": "db",
+            "label": "tenant-scoped queries"
+          },
+          {
+            "from": "worker",
+            "to": "db",
+            "label": "spectra in, predictions out",
+            "accent": true
+          }
+        ]
+      },
+      "flow": {
+        "title": "Path of a prediction job",
+        "steps": [
+          "The client posts spectra to `/api/predict/` as a JSON array or a CSV file, over HTTPS with a JWT.",
+          "The web process validates the upload and resamples every row to the model's 2,380 features with SciPy linear interpolation.",
+          "In one transaction it locks the organisation's subscription row, checks the monthly quota and saves the job as `PENDING`.",
+          "Once the transaction commits, the job id is queued on Redis.",
+          "A Celery worker loads the job, runs PLSR inference on every row in one call and stores the predicted Soil Organic Matter with the model version.",
+          "The client reads the result from `/api/predict/{id}/`. Any other tenant asking for the same id gets a 404."
+        ]
+      },
+      "decisions": [
+        {
+          "title": "Tenant isolation in the API layer",
+          "decision": "All tenants share one schema. Each viewset filters its queryset by the caller's organisation, and a custom serializer field, `OrgScopedPrimaryKeyRelatedField`, validates every foreign key in a request body against it. A record that belongs to another tenant fails exactly like an id that does not exist, so error responses cannot be used to probe for other tenants' data.",
+          "tradeoff": "One schema keeps migrations and operations simple, but isolation depends on every endpoint using the scoped queryset and field. That is why it is covered by tests in the farms, predictions and samples apps instead of trusted."
+        },
+        {
+          "title": "The organisation is resolved in the view, not in middleware",
+          "decision": "JWT authentication runs inside DRF, after Django's middleware has finished, so middleware cannot know which user a token belongs to. Views and permission classes resolve the organisation through one helper that caches it on the request.",
+          "tradeoff": "There is no single place that sets tenant context before a view runs. The helper is the choke point, and the isolation tests check that every endpoint goes through it."
+        },
+        {
+          "title": "Resample in the request, infer in the worker",
+          "decision": "Spectra are parsed and resampled before the job is saved, so a malformed upload is rejected with a 400 straight away instead of failing later in a queue. The standardised matrix is stored on the job row, and the Celery message carries only the job id.",
+          "tradeoff": "Interpolation costs request time on a large batch, and stored spectra make job rows heavy. Listings paginate and defer the spectra column with `.defer('spectra')`, which keeps job history under 100 ms."
+        },
+        {
+          "title": "Linear interpolation onto one fixed grid",
+          "decision": "Each spectrum is mapped with `scipy.interpolate.interp1d` onto the model's grid of 2,380 wavenumbers, from 3999.053 to 600.0723 cm⁻¹, whatever resolution the instrument exported. One model then serves every instrument.",
+          "tradeoff": "Linear interpolation is cheap and predictable. The cost is an assumption: an upload without wavenumber headers is treated as evenly spaced across the model's range."
+        },
+        {
+          "title": "Quota check and job creation in one transaction",
+          "decision": "The plan check takes a row lock on the organisation's subscription with `SELECT ... FOR UPDATE`, and the job is inserted in the same transaction. Two simultaneous uploads cannot both claim the last free slot. The Celery task is queued with `transaction.on_commit`, so a worker never receives an id for a row that was rolled back or is not visible yet.",
+          "tradeoff": "Concurrent submissions from one organisation wait on each other for the length of the insert. Resampling runs before the lock is taken to keep that window short."
+        },
+        {
+          "title": "Failed jobs do not use up quota",
+          "decision": "Database errors in the worker are retried three times with exponential backoff. Tasks have soft and hard time limits, so a stuck job is marked as failed instead of running forever. Every failed job is saved as `FAILED` with an error message and flagged as non-billable, so it does not count against the plan.",
+          "tradeoff": "Usage is counted from job rows on each submission instead of a stored counter. That is one extra query, but there is no counter to drift out of sync."
+        },
+        {
+          "title": "Stripe webhooks are verified and idempotent",
+          "decision": "Every webhook is checked against Stripe's signature before it is trusted. The event id is stored in the same transaction as the plan change it causes, so a retried event is acknowledged and skipped, and a crash can never record an event without applying it. The handler covers `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`.",
+          "tradeoff": "The application's view of a subscription lags Stripe by the time a webhook takes to arrive. In development a Stripe CLI container forwards test events to the API; in production Stripe calls the HTTPS endpoint registered in its dashboard."
+        },
+        {
+          "title": "Two production stacks on a 1 GB server",
+          "decision": "This API and the e-commerce API share one e2-micro instance. Gunicorn runs one worker with two threads, and Celery runs one prefork child, not the solo pool, so task time limits still apply. Instead of its own Redis, this stack uses database 1 of the e-commerce stack's Redis, which is capped at 64 MB. The trained model is mounted read-only from the server, so a new model is a file swap and a version bump, with no rebuild. Only Caddy's ports are open to the internet.",
+          "tradeoff": "Throughput has a low ceiling, and a 2 GB swap file covers startup spikes. The shared Redis couples the two apps: its no-eviction policy means a large backlog makes Redis refuse new tasks instead of silently dropping queued ones."
+        }
+      ],
+      "stack": [
+        {
+          "group": "API",
+          "items": [
+            "Python 3.12",
+            "Django 4.2",
+            "Django REST Framework",
+            "SimpleJWT",
+            "drf-spectacular"
+          ]
+        },
+        {
+          "group": "Async",
+          "items": [
+            "Celery 5.5",
+            "Redis 7"
+          ]
+        },
+        {
+          "group": "Data",
+          "items": [
+            "PostgreSQL 16 (Supabase)"
+          ]
+        },
+        {
+          "group": "ML and numerics",
+          "items": [
+            "scikit-learn 1.3 (PLSRegression)",
+            "NumPy",
+            "pandas",
+            "SciPy",
+            "joblib"
+          ]
+        },
+        {
+          "group": "Payments",
+          "items": [
+            "Stripe Checkout and webhooks"
+          ]
+        },
+        {
+          "group": "Infrastructure",
+          "items": [
+            "Docker Compose",
+            "Gunicorn",
+            "Caddy",
+            "WhiteNoise",
+            "GCP Compute Engine"
+          ]
+        },
+        {
+          "group": "Quality and operations",
+          "items": [
+            "pytest",
+            "pytest-django",
+            "model_bakery",
+            "coverage",
+            "ruff",
+            "GitHub Actions",
+            "Sentry",
+            "JSON logging"
+          ]
+        }
+      ],
+      "limitations": [
+        "The dashboard's average Soil Organic Matter covers single-sample jobs only. Batch jobs store a list of values per job and are not averaged yet.",
+        "The farm list makes one extra query per farm for its nested fields. `prefetch_related(\"fields\")` would fix it.",
+        "The prediction list sorts all of an organisation's jobs to show one page. A composite index on `(organization_id, created_at)` would let the first page read only 20 rows.",
+        "Load testing with k6 against a production-sized dataset is planned, with before-and-after numbers for one targeted query optimisation."
+      ]
+    },
+    {
+      "slug": "ecommerce-backend",
+      "title": "E-Commerce Backend",
+      "featured": false,
+      "tagline": "A REST API for an online store: catalogue, cart, checkout and Stripe payments.",
+      "summary": "A REST API for an online store that covers the whole buying flow, from catalogue to Stripe payment. It was my capstone for ALX ProDev Backend Engineering.",
+      "highlights": [
+        "Stripe Checkout, with a signature-verified webhook as the source of truth for payment",
+        "Cart-to-order checkout in one transaction, with price and address snapshots",
+        "Stock and order totals kept consistent by signals, covered by 11 integration tests"
+      ],
+      "stack_summary": [
+        "Django 4.2",
+        "DRF",
+        "PostgreSQL",
+        "Stripe",
+        "Celery",
+        "RabbitMQ",
+        "Redis",
+        "Docker Compose",
+        "Caddy"
+      ],
+      "links": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/Wmugacha/alx-project-nexus"
+        },
+        {
+          "label": "Live API docs",
+          "url": "https://shop.wilfredmugacha.com/swagger/"
+        }
+      ],
+      "problem": [
+        "A store's backend has to do more than CRUD. Prices and product details change after an order is placed. Stock has to stay right when orders are cancelled. Payment confirmation arrives from the payment provider, separately from the customer's browser.",
+        "This project is a store API built around those cases: catalogue, carts, orders and payments, with order records that stay accurate after the catalogue moves on."
+      ],
+      "capabilities": [
+        "JWT authentication on a custom user model that signs in with email. Access tokens last 60 minutes and refresh tokens one day.",
+        "Categories with parent categories, products, variants with their own size, colour, price and stock, and product images. Anyone can read the catalogue; only staff can change it.",
+        "Filtering, search, ordering and pagination on catalogue queries, including price ranges on variants.",
+        "Carts that merge a repeated variant into one line and keep the price at the time it was added.",
+        "Checkout that turns a cart into an order and starts a Stripe Checkout Session. Users only ever see their own carts, orders, payments and addresses.",
+        "Product reviews, flagged as a verified purchase when the reviewer has a paid, shipped or delivered order for the product.",
+        "An order confirmation task run by a Celery worker through RabbitMQ.",
+        "Swagger and ReDoc documentation generated by drf-yasg."
+      ],
+      "diagram": {
+        "caption": "The payment path is drawn in green. Stripe's webhook marks the order as paid, and the web process hands the confirmation task to a Celery worker through RabbitMQ. Dashed boxes are managed services outside the server.",
+        "nodes": [
+          {
+            "id": "client",
+            "label": "Client",
+            "sub": "Storefront",
+            "col": 1,
+            "row": 0,
+            "kind": "actor"
+          },
+          {
+            "id": "caddy",
+            "label": "Caddy",
+            "sub": "TLS, Let's Encrypt",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "stripe",
+            "label": "Stripe",
+            "sub": "Hosted checkout",
+            "col": 0,
+            "row": 2,
+            "kind": "external"
+          },
+          {
+            "id": "web",
+            "label": "Web",
+            "sub": "Gunicorn, Django, DRF",
+            "col": 1,
+            "row": 2
+          },
+          {
+            "id": "rabbit",
+            "label": "RabbitMQ",
+            "sub": "Celery broker",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "worker",
+            "label": "Celery worker",
+            "sub": "Order confirmation",
+            "col": 3,
+            "row": 2
+          },
+          {
+            "id": "redis",
+            "label": "Redis",
+            "sub": "Task results",
+            "col": 2,
+            "row": 3
+          },
+          {
+            "id": "db",
+            "label": "PostgreSQL",
+            "sub": "Managed on Supabase",
+            "col": 1,
+            "row": 4,
+            "kind": "external"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Docker Compose on a GCP VPS",
+            "nodes": [
+              "caddy",
+              "web",
+              "rabbit",
+              "worker",
+              "redis"
+            ],
+            "label_at": "top-right"
+          }
+        ],
+        "edges": [
+          {
+            "from": "client",
+            "to": "caddy",
+            "label": "HTTPS + JWT"
+          },
+          {
+            "from": "caddy",
+            "to": "web",
+            "label": "proxy"
+          },
+          {
+            "from": "web",
+            "to": "stripe",
+            "label": [
+              "Checkout",
+              "webhook"
+            ],
+            "both": true,
+            "accent": true
+          },
+          {
+            "from": "web",
+            "to": "rabbit",
+            "label": "task",
+            "accent": true
+          },
+          {
+            "from": "rabbit",
+            "to": "worker",
+            "accent": true
+          },
+          {
+            "from": "worker",
+            "to": "redis",
+            "label": "result"
+          },
+          {
+            "from": "web",
+            "to": "db",
+            "label": "catalogue, orders"
+          },
+          {
+            "from": "worker",
+            "to": "db",
+            "label": "order lookup"
+          }
+        ]
+      },
+      "flow": {
+        "title": "Path of an order",
+        "steps": [
+          "The customer fills a cart with product variants. A database constraint allows one open cart per user.",
+          "The client posts the `cart_id` and a saved `shipping_address_id` to `/api/store/orders/checkout/`.",
+          "In one transaction the API checks the cart and stock, then creates the order, its items, a copy of the shipping address and a pending payment.",
+          "It creates a Stripe Checkout Session that carries the order and payment ids in its metadata, and returns the `checkout_url`.",
+          "The customer pays on Stripe's hosted page.",
+          "Stripe posts `checkout.session.completed` to the webhook. The API verifies the `Stripe-Signature` header, marks the payment as succeeded and the order as paid, saves the payment intent id, and queues the confirmation task.",
+          "A Celery worker takes the task from RabbitMQ and runs it."
+        ]
+      },
+      "decisions": [
+        {
+          "title": "Stripe's hosted checkout, not a custom card form",
+          "decision": "Card details are entered on Stripe's page, so the API never receives or stores them.",
+          "tradeoff": "There is less control over the payment screen, and the customer leaves the storefront to pay."
+        },
+        {
+          "title": "Fulfil on the webhook, not the redirect",
+          "decision": "An order is marked as paid only when Stripe's signed `checkout.session.completed` event arrives; anything that fails the signature check is rejected. The browser redirect is a convenience, because a customer can close the tab before it happens. Internal order and payment ids travel in the session metadata so the webhook can find its records.",
+          "tradeoff": "Order status is eventually consistent. For a moment after paying, the order still reads as pending."
+        },
+        {
+          "title": "Snapshot what was bought",
+          "decision": "A cart line keeps the price at the time the variant was added. Order items store the product name, variant details and unit price at the time of purchase, and the shipping address is copied onto the order. Editing or removing a product later does not rewrite order history.",
+          "tradeoff": "The same facts are stored twice, on purpose."
+        },
+        {
+          "title": "Stock and totals kept in sync by signals",
+          "decision": "Django signals recalculate the order total when its items change, take stock down when an item is ordered and put it back when the item is removed or the order is cancelled, and mark the cart as checked out once its order exists. Restocking compares the previous order status, so cancelling twice never returns stock twice.",
+          "tradeoff": "Signals keep this logic in one place, but it runs away from the code that triggers it, and bulk operations such as `update()` skip signals entirely. That is why the suite tests these paths end to end, including partial quantity changes and repeated cancellations. Stock is taken when the order is created, so an abandoned checkout holds its units until the order is cancelled."
+        },
+        {
+          "title": "Invariants enforced by the database",
+          "decision": "Conditional unique constraints guarantee one open cart per user, one default shipping address per user and one featured image per product, even when two requests race. Indexes cover the fields the API filters on.",
+          "tradeoff": "A violation surfaces as a database error, which the API has to turn into a useful response."
+        },
+        {
+          "title": "RabbitMQ as the broker, Redis for results",
+          "decision": "Celery tasks are queued on RabbitMQ, and Redis stores task results.",
+          "tradeoff": "That is one more service to run than using Redis for both, on a server with 1 GB of memory. Redis is capped at 64 MB and also serves as the AgriTech backend's broker, on a separate database number."
+        }
+      ],
+      "stack": [
+        {
+          "group": "API",
+          "items": [
+            "Python 3.11",
+            "Django 4.2",
+            "Django REST Framework",
+            "Simple JWT",
+            "django-filter",
+            "drf-yasg"
+          ]
+        },
+        {
+          "group": "Async",
+          "items": [
+            "Celery 5",
+            "RabbitMQ",
+            "Redis"
+          ]
+        },
+        {
+          "group": "Data",
+          "items": [
+            "PostgreSQL (Supabase)"
+          ]
+        },
+        {
+          "group": "Payments",
+          "items": [
+            "Stripe Checkout and webhooks"
+          ]
+        },
+        {
+          "group": "Infrastructure",
+          "items": [
+            "Docker Compose",
+            "Gunicorn",
+            "WhiteNoise",
+            "Caddy",
+            "GCP Compute Engine",
+            "Cloudflare DNS"
+          ]
+        },
+        {
+          "group": "Testing",
+          "items": [
+            "Django test runner (signal integration tests)"
+          ]
+        }
+      ],
+      "limitations": [
+        "Migration files are not committed yet, so a fresh clone runs `makemigrations` before `migrate`.",
+        "The tests do not run in CI yet, and the checkout and webhook have no API tests; the Stripe flow was tested by hand with test cards and the Stripe CLI.",
+        "No email backend is configured, so the confirmation task does not send real emails yet. It should also be queued only after the transaction commits.",
+        "Expired sessions and refunds are not handled as Stripe events yet.",
+        "Some diagnostics still use `print` instead of structured logging."
+      ]
+    }
+  ]
+}
